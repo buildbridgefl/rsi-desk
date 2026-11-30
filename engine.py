@@ -61,6 +61,10 @@ DEFAULT_CONFIG = {
     "lvl_round": 10.0,
     "levels": [],                # weekly levels, used only in the week starting levels_week (a Monday)
     "levels_week": "",
+    # your drawn trendlines (SPY): {"name": "Oct-Nov lows", "p1": ["2026-10-15 10:30", 731.0],
+    #   "p2": ["2026-11-04 13:30", 742.0], "until": "2026-12-11"}. Times are ET hourly bar starts.
+    # The line is extended in trading hours (7 bars a day) and used only AFTER its second point.
+    "trendlines": [],
     "write_days": 7,             # only emit trades this recent (unless --all)
     # scale-out exit plan, scored ALONGSIDE the hold-to-close exit (same entries)
     "so_on": True,
@@ -143,6 +147,35 @@ def prep_hourly(bars, now):
     for i, b in enumerate(out):
         later = i + 1 < len(out)
         b["done"] = later or b["en"] <= now
+    return out
+
+
+def hour_slot(t):
+    """0..6: which regular-hours hourly bar a time falls in (9:30 = 0, 15:30 = 6)."""
+    return min(6, max(0, (t.hour * 60 + t.minute - 570) // 60))
+
+
+def trendline_levels(cfg, t, cal_pos):
+    """Your drawn trendlines' prices at time t (ET). Lines only count after their 2nd point."""
+    out = []
+    for ln in cfg.get("trendlines") or []:
+        try:
+            (t1s, y1), (t2s, y2) = ln["p1"], ln["p2"]
+            t1 = datetime.fromisoformat(t1s).replace(tzinfo=ET)
+            t2 = datetime.fromisoformat(t2s).replace(tzinfo=ET)
+            if t <= t2 or (ln.get("until") and t.date().isoformat() > ln["until"]):
+                continue
+            d1, d2, d = t1.date().isoformat(), t2.date().isoformat(), t.date().isoformat()
+            if d1 not in cal_pos or d2 not in cal_pos or d not in cal_pos:
+                continue
+            i1 = cal_pos[d1] * 7 + hour_slot(t1)
+            i2 = cal_pos[d2] * 7 + hour_slot(t2)
+            i = cal_pos[d] * 7 + hour_slot(t)
+            if i2 == i1:
+                continue
+            out.append((f"your trendline {ln.get('name', '')}".strip(), float(y1) + (float(y2) - float(y1)) * (i - i1) / (i2 - i1)))
+        except (KeyError, ValueError, TypeError):
+            continue
     return out
 
 
@@ -314,6 +347,7 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
             b["rsi"] = rsi[i]
         sessions = sorted({b["d"] for b in bars})
         by_day = {d: [b for b in bars if b["d"] == d] for d in sessions}
+        cal_pos = {d_: i_ for i_, d_ in enumerate(sorted({r["d"] for r in daily} | set(sessions)))}
         today = now.date().isoformat()
 
         def session_closed(d):
@@ -360,6 +394,8 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
             wk = cfg.get("levels_week") or ""
             if sym in cfg["lvl_tickers"] and wk and wk <= d_ <= (datetime.fromisoformat(wk) + timedelta(days=4)).date().isoformat():
                 lv += [("your weekly level", float(x)) for x in cfg.get("levels", [])]
+            if sym in cfg["lvl_tickers"]:
+                lv += trendline_levels(cfg, day_[k_]["st"], cal_pos)
             return lv
 
         def plan_for(d_, k_, S_in, side):
@@ -545,6 +581,7 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
                             wk = cfg.get("levels_week") or ""
                             if wk and wk <= d <= (datetime.fromisoformat(wk) + timedelta(days=4)).date().isoformat():
                                 lv += [("your weekly level", float(x)) for x in cfg.get("levels", [])]
+                            lv += trendline_levels(cfg, b["st"], cal_pos)
                             tol = b["c"] * cfg["lvl_near_pct"] / 100
                             hits = []
                             for name, L in lv:

@@ -216,7 +216,7 @@ function renderRules(){
     ["Exit","next session's close"],["Stop / target","none"],["Size","fixed, "+c.shares+" shares"],["Cost","" +c.cost_bps+" bps per side"],
     ["Option est.",c.otm_pct+"% OTM, "+c.min_dte+"+ days"],["Forward test from",c.starts],
     ["Level alerts (SPY)","press \u00b1"+(c.lvl_press??"")+", volume z > "+(c.lvl_z_min??"")],["Level distance","within "+(c.lvl_near_pct??"")+"% or touched"],
-    ["Level alert exit","same day's close"],["Scale-out plan","half at next level, stop to entry, trail rest"],["Weekly levels",((c.levels||[]).join(", ")||"none")+(c.levels_week?" (wk "+c.levels_week.slice(5)+")":"")]];
+    ["Level alert exit","same day's close"],["Scale-out plan","half at next level, stop to entry, trail rest"],["Weekly levels",((c.levels||[]).join(", ")||"none")+(c.levels_week?" (wk "+c.levels_week.slice(5)+")":"")],["Your trendlines",((c.trendlines||[]).map(l=>(l.name||"line")+": "+l.p1[1]+" → "+l.p2[1]).join("; ")||"none")]];
   $("#rules").innerHTML = r.map(([k,v])=>`<div><span>${k}</span><b>${esc(v)}</b></div>`).join("");
 }
 
