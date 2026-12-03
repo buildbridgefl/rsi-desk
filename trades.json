@@ -2620,7 +2620,15 @@
 "so_ret_pct":0.066,
 "so_pnl":49.03,
 "ret_day_pct":0.134,
-"status":"open"
+"status":"closed",
+"exit":739.03,
+"exit_date":"2026-12-03",
+"exit_time":"16:00",
+"ret_pct":0.158,
+"pnl":116.57,
+"opt_exit":15.65,
+"opt_pnl":-84.06,
+"opt_ret_pct":-5.1
 },
 {
 "id":"o1-BASEX-SPY-2026-12-02",
@@ -2805,6 +2813,7 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.137,
 "so_pnl":101.05,
+"ret_day_pct":0.339,
 "status":"open"
 },
 {
@@ -2845,7 +2854,16 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.137,
 "so_pnl":101.05,
-"status":"open"
+"ret_day_pct":0.339,
+"status":"closed",
+"exit":739.03,
+"exit_date":"2026-12-03",
+"exit_time":"16:00",
+"ret_pct":0.339,
+"pnl":249.55,
+"opt_exit":16.58,
+"opt_pnl":87.92,
+"opt_ret_pct":5.6
 },
 {
 "id":"o1-LVLS-SPY-2026-12-03",
@@ -2884,7 +2902,15 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.185,
 "so_pnl":-136.54,
-"status":"open",
+"status":"closed",
+"exit":739.03,
+"exit_date":"2026-12-03",
+"exit_time":"16:00",
+"ret_pct":-0.113,
+"pnl":-83.54,
+"opt_exit":14.01,
+"opt_pnl":-65.15,
+"opt_ret_pct":-4.4,
 "level":"premarket high"
 },
 {
@@ -2924,7 +2950,15 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.185,
 "so_pnl":-136.54,
-"status":"open",
+"status":"closed",
+"exit":739.03,
+"exit_date":"2026-12-03",
+"exit_time":"16:00",
+"ret_pct":-0.113,
+"pnl":-83.54,
+"opt_exit":14.01,
+"opt_pnl":-65.15,
+"opt_ret_pct":-4.4,
 "level":"premarket high"
 }
 ]
