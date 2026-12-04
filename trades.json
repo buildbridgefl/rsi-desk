@@ -2814,7 +2814,16 @@
 "so_ret_pct":0.137,
 "so_pnl":101.05,
 "ret_day_pct":0.339,
-"status":"open"
+"status":"closed",
+"exit":728.16,
+"exit_date":"2026-12-04",
+"exit_time":"16:00",
+"ret_pct":-1.137,
+"pnl":-837.45,
+"event_exit":"NFP",
+"opt_exit":10.59,
+"opt_pnl":-511.5,
+"opt_ret_pct":-32.6
 },
 {
 "id":"o1-BASEX-SPY-2026-12-03",
@@ -3039,6 +3048,7 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.196,
 "so_pnl":-143.2,
+"ret_day_pct":-0.3,
 "status":"open"
 },
 {
@@ -3079,7 +3089,17 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.196,
 "so_pnl":-143.2,
-"status":"open"
+"ret_day_pct":-0.3,
+"status":"closed",
+"exit":728.16,
+"exit_date":"2026-12-04",
+"exit_time":"16:00",
+"ret_pct":-0.3,
+"pnl":-219.2,
+"event_exit":"NFP",
+"opt_exit":12.69,
+"opt_pnl":-135.37,
+"opt_ret_pct":-9.6
 },
 {
 "id":"o1-LVLL-SPY-2026-12-04",
@@ -3119,7 +3139,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.196,
 "so_pnl":-143.2,
-"status":"open",
+"status":"closed",
+"exit":728.16,
+"exit_date":"2026-12-04",
+"exit_time":"16:00",
+"ret_pct":-0.3,
+"pnl":-219.2,
+"event_exit":"NFP",
+"opt_exit":12.69,
+"opt_pnl":-135.37,
+"opt_ret_pct":-9.6,
 "level":"round number"
 },
 {
@@ -3160,7 +3189,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.196,
 "so_pnl":-143.2,
-"status":"open",
+"status":"closed",
+"exit":728.16,
+"exit_date":"2026-12-04",
+"exit_time":"16:00",
+"ret_pct":-0.3,
+"pnl":-219.2,
+"event_exit":"NFP",
+"opt_exit":12.69,
+"opt_pnl":-135.37,
+"opt_ret_pct":-9.6,
 "level":"round number"
 },
 {
@@ -3201,8 +3239,17 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.102,
 "so_pnl":-74.25,
-"status":"open",
-"level":"yesterday's low"
+"status":"closed",
+"level":"yesterday's low",
+"exit":728.16,
+"exit_date":"2026-12-04",
+"exit_time":"16:00",
+"ret_pct":0.403,
+"pnl":294.75,
+"settled":true,
+"opt_exit":14.26,
+"opt_pnl":105.69,
+"opt_ret_pct":8.0
 },
 {
 "id":"o1-LVLSX-SPY-2026-12-04",
@@ -3242,8 +3289,17 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.102,
 "so_pnl":-74.25,
-"status":"open",
-"level":"yesterday's low"
+"status":"closed",
+"level":"yesterday's low",
+"exit":728.16,
+"exit_date":"2026-12-04",
+"exit_time":"16:00",
+"ret_pct":0.403,
+"pnl":294.75,
+"settled":true,
+"opt_exit":14.26,
+"opt_pnl":105.69,
+"opt_ret_pct":8.0
 },
 {
 "id":"o1-RSI5-SPY-2026-12-04",
