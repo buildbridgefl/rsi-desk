@@ -1,24 +1,24 @@
 {
  "tickers": {
   "SPY": {
-   "last_bar": "Dec 03 16:00",
-   "session": "2026-12-03",
+   "last_bar": "Dec 04 10:30",
+   "session": "2026-12-04",
    "uptrend": true,
-   "prior_close": 738.86,
-   "sma200": 734.17
+   "prior_close": 739.18,
+   "sma200": 734.43
   },
   "QQQ": {
-   "last_bar": "Dec 03 16:00",
-   "session": "2026-12-03",
+   "last_bar": "Dec 04 10:30",
+   "session": "2026-12-04",
    "uptrend": false,
-   "prior_close": 666.26,
-   "sma200": 684.64
+   "prior_close": 672.16,
+   "sma200": 684.97
   }
  },
  "warnings": [],
- "write_cutoff": "2026-11-26",
- "bars_through": "Dec 03 16:00",
- "last_run": "2026-12-03T21:35:30Z",
+ "write_cutoff": "2026-11-27",
+ "bars_through": "Dec 04 10:30",
+ "last_run": "2026-12-04T15:35:31Z",
  "source": "Yahoo Finance",
  "runner": "GitHub Actions",
  "heartbeat_date": "2026-12-03"
