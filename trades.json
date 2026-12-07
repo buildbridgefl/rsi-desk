@@ -3995,10 +3995,15 @@
 "so_t2":724.52,
 "so_t1_name":"today's open",
 "so_t2_name":"premarket low",
-"so_steps":[],
+"so_steps":[
+"all out 719.73 (stop) Mon 11:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.29,
+"so_pnl":-209.24,
 "status":"open",
 "level":"round number"
 },
