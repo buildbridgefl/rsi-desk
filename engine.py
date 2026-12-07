@@ -12,6 +12,9 @@ session's close. No stop, no target, no adding.
   LVLSX/LVLLX : the SAME level rules with NO 200-day gate (added 2026-11-26),
          scored separately so the gate can be judged. BASEX = 10:30-to-close
          benchmark on every day, for these two. Fires before x_starts are replay.
+  LVLSN/LVLLN : level alerts with NO 200-day filter, NO volume check and NO pressing
+         threshold (added 2026-12-07 at Alex's request). Up bar into a ceiling = short,
+         down bar into a floor = long. Same entry/exit. Benchmark BASEX.
   BASE : benchmark. Buys every uptrend day at 10:30 (open of the 2nd bar) and holds
          to the next session's close. A signal has to beat this, not zero.
 
@@ -43,6 +46,10 @@ DEFAULT_CONFIG = {
     "tickers": ["SPY", "QQQ"],
     "strategies": ["ABS", "RSI5", "BASE", "LVLS", "LVLL", "LVLSX", "LVLLX", "BASEX"],
     "x_starts": "2026-11-27",    # ungated level variants count as live from this date
+    "n_starts": "2026-12-07",
+    "bar_minutes": 60,           # bar size for this engine pass (run.py sets 30 for the fast pass)
+    "fast_strategies": ["LVLLN", "LVLSN", "BASEX"],   # run on fast bars by run.py
+    "fast_minutes": 30,    # no-filter level alerts (LVLSN/LVLLN) count as live from this date
     "shares": 100,
     "cost_bps": 2.0,             # per side, as in the study
     "sma_len": 200,
@@ -133,15 +140,16 @@ def load_bars(path):
     return out
 
 
-def prep_hourly(bars, now):
-    """Adds start/end/slot/date. Webull labels the 15:30-16:00 bar '15:00'."""
+def prep_hourly(bars, now, minutes=60):
+    """Adds start/end/slot/date. Works for hourly (default) or 30/15-minute bars.
+    Webull labels the 15:30-16:00 hourly bar '15:00' (only relabelled for hourly bars)."""
     out = []
     for b in bars:
         st = b["t"]
-        if st.hour == 15 and st.minute == 0:
+        if minutes == 60 and st.hour == 15 and st.minute == 0:
             st = st.replace(minute=30)
         close = st.replace(hour=16, minute=0, second=0, microsecond=0)
-        en = min(st + timedelta(minutes=60), close)
+        en = min(st + timedelta(minutes=minutes), close)
         out.append({**b, "st": st, "en": en, "slot": st.strftime("%H:%M"),
                     "d": st.date().isoformat()})
     for i, b in enumerate(out):
@@ -334,7 +342,7 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
         if sym not in H or sym not in D:
             status["warnings"].append(f"{sym}: bars missing")
             continue
-        bars = prep_hourly([b for b in H[sym] if b["sess"] == "RTH"], now)
+        bars = prep_hourly([b for b in H[sym] if b["sess"] == "RTH"], now, int(cfg.get("bar_minutes", 60)))
         pre = {}
         for b in H[sym]:
             if b["sess"] == "PRE":
@@ -463,7 +471,8 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
                         "ticker": sym, "version": cfg["version"], "date": d, "side": side,
                         "why": why, "signal_time": day[k]["en"].strftime("%H:%M"),
                         "shares": cfg["shares"],
-                        "replay": d < (cfg.get("x_starts", cfg["starts"]) if strat.endswith("X") else cfg["starts"]),
+                        "replay": d < (cfg.get("n_starts", cfg["starts"]) if strat in ("LVLSN", "LVLLN") else
+                                       cfg.get("x_starts", cfg["starts"]) if strat.endswith("X") else cfg["starts"]),
                         "uptrend": up}
                 if d in events:
                     base["event_entry"] = events[d]
@@ -548,21 +557,28 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
                     if b.get("rsi") is not None and b["rsi"] < cfg["rsi_lo"]:
                         fired["RSI5"] = make("RSI5", k,
                             f"Hourly RSI(5) {b['rsi']:.1f} below {cfg['rsi_lo']:.0f} on the {b['slot']} bar, above 200-day avg")
-                if sym in cfg["lvl_tickers"] and any(x in cfg["strategies"] for x in ("LVLS", "LVLL", "LVLSX", "LVLLX")):
+                if sym in cfg["lvl_tickers"] and any(x in cfg["strategies"] for x in ("LVLS", "LVLL", "LVLSX", "LVLLX", "LVLSN", "LVLLN")):
                     rng = b["h"] - b["l"]
                     press = (b["c"] - b["o"]) / rng if rng > 0 else 0.0
-                    side = "short" if press >= cfg["lvl_press"] else "long" if press <= -cfg["lvl_press"] else None
+                    # side comes from the bar's direction: up bar into a ceiling -> short, down bar into a floor -> long
+                    side = "short" if press > 0 else "long" if press < 0 else None
+                    strong = abs(press) >= cfg["lvl_press"]
+                    vols = [x["v"] for pd_ in prev_days for x in by_day[pd_] if x["slot"] == b["slot"]]
+                    z = None
+                    if len(vols) >= cfg["tod_min"]:
+                        m = sum(vols) / len(vols)
+                        sd = math.sqrt(sum((v - m) ** 2 for v in vols) / (len(vols) - 1))
+                        z = (b["v"] - m) / sd if sd > 0 else 0.0
+                    heavy = z is not None and z > cfg["lvl_z_min"]
                     base_s = {"short": "LVLS", "long": "LVLL"}.get(side)
-                    want = [x for x in ([base_s] if up else []) + ([base_s + "X"] if base_s else [])
-                            if x and x in cfg["strategies"] and x not in fired]
+                    cand = []
+                    if base_s:
+                        if strong and heavy:
+                            cand += ([base_s] if up else []) + [base_s + "X"]
+                        cand.append(base_s + "N")   # no 200-day filter, no volume check, no pressing threshold
+                    want = [x for x in cand if x in cfg["strategies"] and x not in fired]
                     if want:
-                        vols = [x["v"] for pd_ in prev_days for x in by_day[pd_] if x["slot"] == b["slot"]]
-                        z = None
-                        if len(vols) >= cfg["tod_min"]:
-                            m = sum(vols) / len(vols)
-                            sd = math.sqrt(sum((v - m) ** 2 for v in vols) / (len(vols) - 1))
-                            z = (b["v"] - m) / sd if sd > 0 else 0.0
-                        if z is not None and z > cfg["lvl_z_min"]:
+                        if True:
                             pb = by_day[prev_days[-1]]
                             lv = [("yesterday's high", max(x["h"] for x in pb)), ("yesterday's low", min(x["l"] for x in pb))]
                             if d in pre:
@@ -595,9 +611,9 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
                                 kind = "ceiling" if side == "short" else "floor"
                                 for strat in want:
                                     fired[strat] = make(strat, k,
-                                        f"{side.upper()} setup: {who} pressing ({press:+.2f}) into {kind} {name} {L:.2f}, "
-                                        f"bar close {b['c']:.2f}, volume z {z:.2f}, {'above' if up else 'BELOW'} 200-day avg"
-                                        + ("" if up or not strat.endswith("X") else " (ungated variant)"),
+                                        f"{side.upper()} setup: {'up' if side == 'short' else 'down'} bar ({press:+.2f}) into {kind} {name} {L:.2f}, "
+                                        f"bar close {b['c']:.2f}, volume z {'n/a' if z is None else f'{z:.2f}'}, {'above' if up else 'BELOW'} 200-day avg"
+                                        + (" (no filters)" if strat.endswith("N") else " (ungated variant)" if strat.endswith("X") and not up else ""),
                                         side=side, exit_mode="day")
                                     if fired[strat]:
                                         fired[strat]["level"] = name
@@ -620,7 +636,7 @@ def run(hourly_path, daily_path, cfg_path, events_path, out_path, emit_all=False
             e0 = eb[0]; S0 = float(lt["entry"]); side0 = lt.get("side", "long")
             sg0 = 1 if side0 == "long" else -1
             si0 = sessions.index(d0)
-            xd0 = d0 if lt["strategy"] in ("LVLL", "LVLS", "LVLLX", "LVLSX", "BASEX") else (sessions[si0 + 1] if si0 + 1 < len(sessions) else None)
+            xd0 = d0 if lt["strategy"] in ("LVLL", "LVLS", "LVLLX", "LVLSX", "LVLLN", "LVLSN", "BASEX") else (sessions[si0 + 1] if si0 + 1 < len(sessions) else None)
             if not xd0 or not session_closed(xd0):
                 continue
             xb = [x for x in by_day[xd0] if x["done"]]

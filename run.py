@@ -6,6 +6,7 @@ it never places, changes or cancels an order. No Claude usage.
 Each run:
   1. downloads SPY/QQQ hourly bars (with premarket) and daily bars from Yahoo,
   2. runs engine.py (same rules as the Claude version),
+  2b. runs the fast rules (fast_strategies) on 30-minute bars,
   3. merges new or changed trades into trades.json (never deletes),
   4. writes status.json and config.json for the page,
   5. pushes a phone notification through ntfy for new signals, results, and
@@ -27,15 +28,16 @@ import engine  # noqa: E402
 
 ET = ZoneInfo("America/New_York")
 NAMES = {"ABS": "absorption", "RSI5": "RSI dip", "LVLL": "level alert", "LVLS": "level alert",
-         "LVLLX": "level alert (no 200-day filter)", "LVLSX": "level alert (no 200-day filter)"}
+         "LVLLX": "level alert (no 200-day filter)", "LVLSX": "level alert (no 200-day filter)",
+         "LVLLN": "level alert (no filters)", "LVLSN": "level alert (no filters)"}
 
 
-def fetch_yahoo(tickers, hourly_csv, daily_csv):
+def fetch_yahoo(tickers, hourly_csv, daily_csv, interval="1h", period="90d"):
     import yfinance as yf
     with open(hourly_csv, "w", newline="") as fh, open(daily_csv, "w", newline="") as fd:
         wh, wd = csv.writer(fh), csv.writer(fd)
         for tk in tickers:
-            h = yf.Ticker(tk).history(period="90d", interval="1h", prepost=True, auto_adjust=False)
+            h = yf.Ticker(tk).history(period=period, interval=interval, prepost=True, auto_adjust=False)
             d = yf.Ticker(tk).history(period="2y", interval="1d", auto_adjust=False)
             if h.empty or d.empty:
                 raise RuntimeError(f"{tk}: Yahoo returned no bars")
@@ -65,10 +67,10 @@ def notify(title, body):
 
 
 def line_signal(t):
-    if t["strategy"] in ("LVLL", "LVLS", "LVLLX", "LVLSX"):
+    if t["strategy"] in ("LVLL", "LVLS", "LVLLX", "LVLSX", "LVLLN", "LVLSN"):
         why = t.get("why", "")
         lvl = why.split(" into ", 1)[1].split(",", 1)[0] if " into " in why else t.get("level", "")
-        s = f"LEVEL ALERT{' (no 200-day filter)' if t['strategy'].endswith('X') else ''}, {t['ticker']} {t['side'].upper()} setup at {lvl}. In {t.get('entry_time', 'next bar')} @ {t.get('entry', '?')}"
+        s = f"LEVEL ALERT{' (no 200-day filter)' if t['strategy'].endswith('X') else ' (no filters)' if t['strategy'].endswith('N') else ''}, {t['ticker']} {t['side'].upper()} setup at {lvl}. In {t.get('entry_time', 'next bar')} @ {t.get('entry', '?')}"
         if t["side"] == "short":
             s += " (short side has no backtest support)"
     else:
@@ -107,11 +109,21 @@ def main():
     os.makedirs(DOCS, exist_ok=True)
     tmp = os.path.join(ROOT, ".tmp_overnight")
     os.makedirs(tmp, exist_ok=True)
+    fast = [s for s in cfg.get("fast_strategies", []) if s in cfg["strategies"]]
+    fmin = int(cfg.get("fast_minutes", 30))
+    fast_bars = None
     if a.webull:
         hourly, daily = a.webull
+        fast = []                             # test mode: everything on the given bars
     else:
         hourly, daily = os.path.join(tmp, "hourly.csv"), os.path.join(tmp, "daily.csv")
         fetch_yahoo(cfg["tickers"], hourly, daily)
+        if fast:
+            fast_bars = os.path.join(tmp, "fast.csv")
+            fetch_yahoo(cfg["tickers"], fast_bars, os.path.join(tmp, "daily_fast.csv"), interval=f"{fmin}m", period="59d")
+    # two engine passes: hourly rules on hourly bars, the fast rules on fast bars
+    cfg_slow = dict(cfg, strategies=[s for s in cfg["strategies"] if s not in fast], bar_minutes=60)
+    slow_path = os.path.join(tmp, "cfg_slow.json"); json.dump(cfg_slow, open(slow_path, "w"))
 
     tpath = os.path.join(DOCS, "trades.json")
     try:
@@ -119,8 +131,16 @@ def main():
     except (FileNotFoundError, ValueError):
         log = []
     out = os.path.join(tmp, "out.json")
-    trades, status = engine.run(hourly, daily, cfg_path, ev_path, out, now=now,
-                                logged=[t for t in log if t.get("status") == "open"])
+    trades, status = engine.run(hourly, daily, slow_path, ev_path, out, now=now,
+                                logged=[t for t in log if t.get("status") == "open" and t.get("strategy") not in fast])
+    if fast and fast_bars:
+        cfg_fast = dict(cfg, strategies=fast, bar_minutes=fmin)
+        fast_path = os.path.join(tmp, "cfg_fast.json"); json.dump(cfg_fast, open(fast_path, "w"))
+        t2, s2 = engine.run(fast_bars, daily, fast_path, ev_path, os.path.join(tmp, "out_fast.json"), now=now,
+                            logged=[t for t in log if t.get("status") == "open" and t.get("strategy") in fast])
+        trades += t2
+        status["warnings"] += [f"{fmin}-min pass: {w}" for w in s2["warnings"]]
+        status["fast_bars_through"] = s2.get("bars_through")
     by_id = {t["id"]: i for i, t in enumerate(log)}
     new, closed = [], []
     if status["warnings"]:

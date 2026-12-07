@@ -15,13 +15,13 @@
 <style>
 :root{
   --bg:#f3f4f7; --panel:#fff; --ink:#151a26; --muted:#5d6577; --line:#dde1ea;
-  --accent:#2747c9; --c1:#2747c9; --c2:#7a3fc4; --c3:#b45f06; --c4:#0b7285; --c5:#a61e4d; --c6:#2b8a3e; --c7:#e8590c;
+  --accent:#2747c9; --c1:#2747c9; --c2:#7a3fc4; --c3:#b45f06; --c4:#0b7285; --c5:#a61e4d; --c6:#2b8a3e; --c7:#e8590c; --c8:#1971c2; --c9:#9c36b5;
   --win:#0f7a4a; --loss:#c0262d; --warnbg:#fff4dc; --warnink:#7a4b00;
   --mono:"Chivo Mono",ui-monospace,Menlo,monospace; color-scheme:light;
 }
 @media (prefers-color-scheme:dark){:root{
   --bg:#0e121b; --panel:#161b27; --ink:#e7eaf2; --muted:#9099ad; --line:#262d3d;
-  --accent:#7d95ff; --c1:#7d95ff; --c2:#c39bff; --c3:#f0a14a; --c4:#66d9e8; --c5:#f783ac; --c6:#8ce99a; --c7:#ffa94d;
+  --accent:#7d95ff; --c1:#7d95ff; --c2:#c39bff; --c3:#f0a14a; --c4:#66d9e8; --c5:#f783ac; --c6:#8ce99a; --c7:#ffa94d; --c8:#74c0fc; --c9:#e599f7;
   --win:#3ecf8e; --loss:#ff6b70; --warnbg:#2c2410; --warnink:#f3c96b; color-scheme:dark}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 "Chivo",system-ui,sans-serif;
@@ -103,7 +103,7 @@ select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--pane
   <section class="card">
     <h2 id="curveTitle">Running P&amp;L</h2>
     <div id="curve"></div>
-    <div class="legend"><span style="--c:var(--c1)"><i></i>SPY absorption</span><span style="--c:var(--c2)"><i></i>QQQ absorption</span><span style="--c:var(--c3)"><i></i>SPY RSI(5)</span><span style="--c:var(--c4)"><i></i>Level long</span><span style="--c:var(--c5)"><i></i>Level short</span><span style="--c:var(--c6)"><i></i>Level long, no filter</span><span style="--c:var(--c7)"><i></i>Level short, no filter</span></div>
+    <div class="legend"><span style="--c:var(--c1)"><i></i>SPY absorption</span><span style="--c:var(--c2)"><i></i>QQQ absorption</span><span style="--c:var(--c3)"><i></i>SPY RSI(5)</span><span style="--c:var(--c4)"><i></i>Level long</span><span style="--c:var(--c5)"><i></i>Level short</span><span style="--c:var(--c6)"><i></i>Level long, no filter</span><span style="--c:var(--c7)"><i></i>Level short, no filter</span><span style="--c:var(--c8)"><i></i>Level long, no filters</span><span style="--c:var(--c9)"><i></i>Level short, no filters</span></div>
   </section>
 
   <section class="card">
@@ -122,7 +122,7 @@ select,button{font:inherit;font-size:14px;color:var(--ink);background:var(--pane
 
 <script>
 const $ = s => document.querySelector(s);
-const CELLS = [["ABS","SPY","SPY absorption","var(--c1)"],["ABS","QQQ","QQQ absorption","var(--c2)"],["RSI5","SPY","SPY RSI(5) dip","var(--c3)"],["LVLL","SPY","SPY level alert: long","var(--c4)"],["LVLS","SPY","SPY level alert: short","var(--c5)"],["LVLLX","SPY","SPY level long, no 200-day filter","var(--c6)"],["LVLSX","SPY","SPY level short, no 200-day filter","var(--c7)"]];
+const CELLS = [["ABS","SPY","SPY absorption","var(--c1)"],["ABS","QQQ","QQQ absorption","var(--c2)"],["RSI5","SPY","SPY RSI(5) dip","var(--c3)"],["LVLL","SPY","SPY level alert: long","var(--c4)"],["LVLS","SPY","SPY level alert: short","var(--c5)"],["LVLLX","SPY","SPY level long, no 200-day filter","var(--c6)"],["LVLSX","SPY","SPY level short, no 200-day filter","var(--c7)"],["LVLLN","SPY","SPY level long, no filters","var(--c8)"],["LVLSN","SPY","SPY level short, no filters","var(--c9)"]];
 let trades = [], config = null, status = null, loaded = false;
 const esc = s => String(s??"").replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const money = v => (v<0?"−$":"+$")+Math.abs(v).toLocaleString(undefined,{minimumFractionDigits:2,maximumFractionDigits:2});

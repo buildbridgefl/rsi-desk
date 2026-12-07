@@ -9,13 +9,12 @@
   "ABS",
   "RSI5",
   "BASE",
-  "LVLS",
-  "LVLL",
-  "LVLSX",
-  "LVLLX",
-  "BASEX"
+  "BASEX",
+  "LVLSN",
+  "LVLLN"
  ],
  "x_starts": "2026-11-27",
+ "n_starts": "2026-12-07",
  "shares": 100,
  "cost_bps": 2.0,
  "sma_len": 200,
