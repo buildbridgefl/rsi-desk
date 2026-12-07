@@ -17,12 +17,9 @@
  },
  "warnings": [],
  "write_cutoff": "2026-11-27",
- "settled": [
-  "o1-LVLS-SPY-2026-12-04",
-  "o1-LVLSX-SPY-2026-12-04"
- ],
  "bars_through": "Dec 04 16:00",
- "last_run": "2026-12-04T21:35:34Z",
+ "last_run": "2026-12-07T05:11:51Z",
+ "fast_bars_through": "Dec 04 16:00",
  "source": "Yahoo Finance",
  "runner": "GitHub Actions",
  "heartbeat_date": "2026-12-04"
