@@ -4135,7 +4135,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.159,
 "so_pnl":-114.91,
-"status":"open"
+"ret_day_pct":0.159,
+"status":"closed",
+"exit":724.35,
+"exit_date":"2026-12-08",
+"exit_time":"16:00",
+"ret_pct":0.159,
+"pnl":115.08,
+"opt_exit":14.96,
+"opt_pnl":25.69,
+"opt_ret_pct":1.7
 },
 {
 "id":"o1-LVLLN-SPY-2026-12-08",
@@ -4174,7 +4183,15 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.151,
 "so_pnl":-108.9,
-"status":"open",
+"status":"closed",
+"exit":724.35,
+"exit_date":"2026-12-08",
+"exit_time":"16:00",
+"ret_pct":0.224,
+"pnl":162.1,
+"opt_exit":14.96,
+"opt_pnl":49.98,
+"opt_ret_pct":3.5,
 "level":"premarket low"
 },
 {
@@ -4215,7 +4232,15 @@
 "so_exit_reason":"target 2",
 "so_ret_pct":0.286,
 "so_pnl":206.58,
-"status":"open",
+"status":"closed",
+"exit":724.35,
+"exit_date":"2026-12-08",
+"exit_time":"16:00",
+"ret_pct":-0.239,
+"pnl":-172.92,
+"opt_exit":12.91,
+"opt_pnl":-102.74,
+"opt_ret_pct":-7.4,
 "level":"VWAP (hourly est.)"
 }
 ]
