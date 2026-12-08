@@ -4144,7 +4144,7 @@
 "version":"o1",
 "date":"2026-12-08",
 "side":"long",
-"why":"LONG setup: down bar (-0.27) into floor premarket low 722.29, bar close 722.40, volume z -0.84, BELOW 200-day avg (no filters)",
+"why":"LONG setup: down bar (-0.27) into floor premarket low 722.29, bar close 722.40, volume z -0.78, BELOW 200-day avg (no filters)",
 "signal_time":"10:30",
 "shares":100,
 "replay":false,
@@ -4159,15 +4159,21 @@
 "opt_entry":14.44,
 "contracts":1,
 "estimated":true,
+"ret_1h_pct":-0.381,
 "so_stop":721.64,
 "so_t1":725.0,
 "so_t2":729.56,
 "so_t1_name":"round number",
 "so_t2_name":"your weekly level",
-"so_steps":[],
+"so_steps":[
+"all out 721.64 (stop) Tue 10:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.151,
+"so_pnl":-108.9,
 "status":"open",
 "level":"premarket low"
 },
@@ -4199,10 +4205,16 @@
 "so_t2":720.0,
 "so_t1_name":"yesterday's close",
 "so_t2_name":"round number",
-"so_steps":[],
-"so_hit1":false,
+"so_steps":[
+"half out 721.11 (target 1) Tue 10:30",
+"rest out 720.00 (target 2) Tue 10:30"
+],
+"so_hit1":true,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"target 2",
+"so_ret_pct":0.286,
+"so_pnl":206.58,
 "status":"open",
 "level":"VWAP (hourly est.)"
 }
