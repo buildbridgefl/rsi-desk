@@ -4592,7 +4592,7 @@
 "version":"o1",
 "date":"2026-12-11",
 "side":"short",
-"why":"SHORT setup: up bar (+0.72) into ceiling today's high 706.20, bar close 705.33, volume z 4.88, BELOW 200-day avg (no filters)",
+"why":"SHORT setup: up bar (+0.72) into ceiling today's high 706.20, bar close 705.33, volume z 4.92, BELOW 200-day avg (no filters)",
 "signal_time":"10:30",
 "shares":100,
 "replay":false,
@@ -4607,15 +4607,21 @@
 "opt_entry":10.84,
 "contracts":1,
 "estimated":true,
+"ret_1h_pct":-0.414,
 "so_stop":705.96,
 "so_t1":703.42,
 "so_t2":701.8,
 "so_t1_name":"yesterday's close",
 "so_t2_name":"today's low",
-"so_steps":[],
+"so_steps":[
+"all out 705.96 (stop) Fri 10:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.13,
+"so_pnl":-91.71,
 "status":"open",
 "level":"today's high"
 }
