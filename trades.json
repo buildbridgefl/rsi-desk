@@ -4718,10 +4718,15 @@
 "so_t2":715.0,
 "so_t1_name":"yesterday's high",
 "so_t2_name":"round number",
-"so_steps":[],
+"so_steps":[
+"all out 706.75 (stop) Mon 11:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.404,
+"so_pnl":-286.37,
 "status":"open"
 },
 {
@@ -4792,10 +4797,16 @@
 "so_t2":706.08,
 "so_t1_name":"today's open",
 "so_t2_name":"premarket low",
-"so_steps":[],
-"so_hit1":false,
+"so_steps":[
+"half out 707.55 (target 1) Mon 11:00",
+"rest out 706.08 (target 2) Mon 11:30"
+],
+"so_hit1":true,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"target 2",
+"so_ret_pct":0.315,
+"so_pnl":223.13,
 "status":"open",
 "level":"round number"
 }
