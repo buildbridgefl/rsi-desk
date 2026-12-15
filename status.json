@@ -18,7 +18,7 @@
  "warnings": [],
  "write_cutoff": "2026-12-07",
  "bars_through": "Dec 14 16:00",
- "last_run": "2026-12-14T21:35:38Z",
+ "last_run": "2026-12-15T11:21:21Z",
  "fast_bars_through": "Dec 14 16:00",
  "source": "Yahoo Finance",
  "runner": "GitHub Actions",
