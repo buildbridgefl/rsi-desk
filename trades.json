@@ -5018,7 +5018,16 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.13,
 "so_pnl":89.93,
-"status":"open"
+"ret_day_pct":0.958,
+"status":"closed",
+"exit":696.09,
+"exit_date":"2026-12-16",
+"exit_time":"16:00",
+"ret_pct":0.958,
+"pnl":660.43,
+"opt_exit":16.14,
+"opt_pnl":310.0,
+"opt_ret_pct":23.8
 },
 {
 "id":"o1-LVLLN-SPY-2026-12-16",
@@ -5058,7 +5067,15 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.13,
 "so_pnl":89.93,
-"status":"open",
+"status":"closed",
+"exit":696.09,
+"exit_date":"2026-12-16",
+"exit_time":"16:00",
+"ret_pct":0.958,
+"pnl":660.43,
+"opt_exit":16.14,
+"opt_pnl":310.0,
+"opt_ret_pct":23.8,
 "level":"yesterday's low"
 },
 {
@@ -5068,7 +5085,7 @@
 "version":"o1",
 "date":"2026-12-16",
 "side":"short",
-"why":"SHORT setup: up bar (+0.46) into ceiling premarket low 691.56, bar close 691.01, volume z 0.18, BELOW 200-day avg (no filters)",
+"why":"SHORT setup: up bar (+0.46) into ceiling premarket low 691.56, bar close 691.01, volume z 0.39, BELOW 200-day avg (no filters)",
 "signal_time":"10:30",
 "shares":100,
 "replay":false,
@@ -5099,7 +5116,15 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.139,
 "so_pnl":95.86,
-"status":"open",
+"status":"closed",
+"exit":696.09,
+"exit_date":"2026-12-16",
+"exit_time":"16:00",
+"ret_pct":-0.777,
+"pnl":-536.64,
+"opt_exit":9.81,
+"opt_pnl":-243.35,
+"opt_ret_pct":-19.9,
 "level":"premarket low"
 }
 ]
