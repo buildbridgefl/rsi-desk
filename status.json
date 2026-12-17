@@ -8,7 +8,7 @@
    "sma200": 735.48
   },
   "QQQ": {
-   "last_bar": "Dec 17 13:30",
+   "last_bar": "Dec 17 14:30",
    "session": "2026-12-17",
    "uptrend": false,
    "prior_close": 638.94,
@@ -18,7 +18,7 @@
  "warnings": [],
  "write_cutoff": "2026-12-10",
  "bars_through": "Dec 17 13:30",
- "last_run": "2026-12-17T18:35:33Z",
+ "last_run": "2026-12-17T18:57:02Z",
  "fast_bars_through": "Dec 17 13:30",
  "source": "Yahoo Finance",
  "runner": "GitHub Actions",
