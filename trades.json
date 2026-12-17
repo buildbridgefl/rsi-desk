@@ -5149,16 +5149,22 @@
 "opt_entry":12.64,
 "contracts":1,
 "estimated":true,
-"ret_1h_pct":0.112,
+"ret_1h_pct":0.108,
 "so_stop":704.86,
 "so_t1":715.0,
 "so_t2":720.0,
 "so_t1_name":"round number",
 "so_t2_name":"round number",
-"so_steps":[],
-"so_hit1":false,
+"so_steps":[
+"half out 715.00 (target 1) Thu 11:30",
+"rest out 716.23 (trail) Thu 14:00"
+],
+"so_hit1":true,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"trail",
+"so_ret_pct":0.63,
+"so_pnl":448.07,
 "status":"open"
 },
 {
