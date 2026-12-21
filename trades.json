@@ -5494,7 +5494,7 @@
 "version":"o1",
 "date":"2026-12-21",
 "side":"short",
-"why":"SHORT setup: up bar (+0.42) into ceiling VWAP (hourly est.) 730.62, bar close 730.58, volume z -0.44, BELOW 200-day avg (no filters)",
+"why":"SHORT setup: up bar (+0.43) into ceiling VWAP (hourly est.) 730.62, bar close 730.60, volume z -0.52, BELOW 200-day avg (no filters)",
 "signal_time":"10:30",
 "shares":100,
 "replay":false,
@@ -5509,15 +5509,21 @@
 "opt_entry":15.71,
 "contracts":1,
 "estimated":true,
+"ret_1h_pct":-0.258,
 "so_stop":731.1,
 "so_t1":728.71,
 "so_t2":727.39,
 "so_t1_name":"today's low",
 "so_t2_name":"premarket low",
-"so_steps":[],
+"so_steps":[
+"all out 731.10 (stop) Mon 10:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.102,
+"so_pnl":-74.72,
 "status":"open",
 "level":"VWAP (hourly est.)"
 }
