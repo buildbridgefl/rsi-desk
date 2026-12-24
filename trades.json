@@ -5882,10 +5882,16 @@
 "so_t2":745.0,
 "so_t1_name":"round number",
 "so_t2_name":"round number",
-"so_steps":[],
-"so_hit1":false,
+"so_steps":[
+"half out 740.00 (target 1) Thu 10:30",
+"rest out 739.30 (trail) Thu 12:30"
+],
+"so_hit1":true,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"trail",
+"so_ret_pct":0.076,
+"so_pnl":56.4,
 "status":"open"
 },
 {
@@ -5895,7 +5901,7 @@
 "version":"o1",
 "date":"2026-12-24",
 "side":"long",
-"why":"LONG setup: down bar (-0.28) into floor 50-day average 739.20, bar close 739.84, volume z -0.38, BELOW 200-day avg (no filters)",
+"why":"LONG setup: down bar (-0.28) into floor 50-day average 739.20, bar close 739.84, volume z -0.39, BELOW 200-day avg (no filters)",
 "signal_time":"12:00",
 "shares":100,
 "replay":false,
@@ -5916,10 +5922,15 @@
 "so_t2":750.0,
 "so_t1_name":"round number",
 "so_t2_name":"round number",
-"so_steps":[],
+"so_steps":[
+"all out 738.93 (stop) Thu 12:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.163,
+"so_pnl":-120.6,
 "status":"open",
 "level":"50-day average"
 },
