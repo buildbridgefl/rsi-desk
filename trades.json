@@ -5892,7 +5892,16 @@
 "so_exit_reason":"trail",
 "so_ret_pct":0.076,
 "so_pnl":56.4,
-"status":"open"
+"ret_day_pct":0.059,
+"status":"closed",
+"exit":739.52,
+"exit_date":"2026-12-24",
+"exit_time":"16:00",
+"ret_pct":0.059,
+"pnl":43.45,
+"opt_exit":9.54,
+"opt_pnl":0.32,
+"opt_ret_pct":0.0
 },
 {
 "id":"o1-LVLLN-SPY-2026-12-24",
@@ -5901,7 +5910,7 @@
 "version":"o1",
 "date":"2026-12-24",
 "side":"long",
-"why":"LONG setup: down bar (-0.28) into floor 50-day average 739.20, bar close 739.84, volume z -0.39, BELOW 200-day avg (no filters)",
+"why":"LONG setup: down bar (-0.28) into floor 50-day average 739.20, bar close 739.84, volume z -0.38, BELOW 200-day avg (no filters)",
 "signal_time":"12:00",
 "shares":100,
 "replay":false,
@@ -5931,7 +5940,15 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.163,
 "so_pnl":-120.6,
-"status":"open",
+"status":"closed",
+"exit":739.52,
+"exit_date":"2026-12-24",
+"exit_time":"16:00",
+"ret_pct":-0.083,
+"pnl":-61.6,
+"opt_exit":9.1,
+"opt_pnl":-41.67,
+"opt_ret_pct":-4.4,
 "level":"50-day average"
 },
 {
@@ -5962,11 +5979,24 @@
 "so_t2":735.77,
 "so_t1_name":"premarket high",
 "so_t2_name":"premarket low",
-"so_steps":[],
+"so_steps":[
+"all out 739.52 (time) Thu 15:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
-"status":"open",
+"so_status":"closed",
+"so_exit_reason":"time",
+"so_ret_pct":-0.139,
+"so_pnl":-102.55,
+"status":"closed",
+"exit":739.52,
+"exit_date":"2026-12-24",
+"exit_time":"16:00",
+"ret_pct":-0.139,
+"pnl":-102.55,
+"opt_exit":8.45,
+"opt_pnl":-61.1,
+"opt_ret_pct":-6.7,
 "level":"50-day average"
 }
 ]
