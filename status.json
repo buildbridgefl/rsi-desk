@@ -1,14 +1,14 @@
 {
  "tickers": {
   "SPY": {
-   "last_bar": "Dec 24 11:30",
+   "last_bar": "Dec 24 12:30",
    "session": "2026-12-24",
    "uptrend": false,
    "prior_close": 734.44,
    "sma200": 736.72
   },
   "QQQ": {
-   "last_bar": "Dec 24 11:30",
+   "last_bar": "Dec 24 12:30",
    "session": "2026-12-24",
    "uptrend": false,
    "prior_close": 677.26,
@@ -17,9 +17,9 @@
  },
  "warnings": [],
  "write_cutoff": "2026-12-17",
- "bars_through": "Dec 24 11:30",
- "last_run": "2026-12-24T16:35:37Z",
- "fast_bars_through": "Dec 24 11:30",
+ "bars_through": "Dec 24 12:30",
+ "last_run": "2026-12-24T17:35:29Z",
+ "fast_bars_through": "Dec 24 12:30",
  "source": "Yahoo Finance",
  "runner": "GitHub Actions",
  "heartbeat_date": "2026-12-23"
