@@ -6021,15 +6021,19 @@
 "opt_entry":11.74,
 "contracts":1,
 "estimated":true,
+"ret_1h_pct":-0.186,
 "so_stop":734.78,
 "so_t1":738.61,
 "so_t2":740.0,
 "so_t1_name":"50-day average",
 "so_t2_name":"round number",
-"so_steps":[],
-"so_hit1":false,
+"so_steps":[
+"half out 738.61 (target 1) Mon 13:30"
+],
+"so_hit1":true,
 "so_amb":false,
 "so_status":"open",
+"ret_day_pct":0.142,
 "status":"open"
 },
 {
@@ -6054,7 +6058,7 @@
 "opt_entry":11.51,
 "contracts":1,
 "estimated":true,
-"ret_1h_pct":0.164,
+"ret_1h_pct":0.161,
 "so_stop":734.78,
 "so_t1":736.97,
 "so_t2":738.61,
@@ -6070,7 +6074,16 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.038,
 "so_pnl":28.03,
-"status":"open"
+"ret_day_pct":0.345,
+"status":"closed",
+"exit":738.65,
+"exit_date":"2026-12-28",
+"exit_time":"16:00",
+"ret_pct":0.345,
+"pnl":253.57,
+"opt_exit":12.55,
+"opt_pnl":102.7,
+"opt_ret_pct":8.9
 },
 {
 "id":"o1-LVLLN-SPY-2026-12-28",
@@ -6094,7 +6107,7 @@
 "opt_entry":11.51,
 "contracts":1,
 "estimated":true,
-"ret_1h_pct":0.164,
+"ret_1h_pct":0.161,
 "so_stop":734.78,
 "so_t1":736.97,
 "so_t2":738.61,
@@ -6110,7 +6123,15 @@
 "so_exit_reason":"stop at entry",
 "so_ret_pct":0.038,
 "so_pnl":28.03,
-"status":"open",
+"status":"closed",
+"exit":738.65,
+"exit_date":"2026-12-28",
+"exit_time":"16:00",
+"ret_pct":0.345,
+"pnl":253.57,
+"opt_exit":12.55,
+"opt_pnl":102.7,
+"opt_ret_pct":8.9,
 "level":"premarket low"
 },
 {
@@ -6150,7 +6171,15 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.092,
 "so_pnl":-67.99,
-"status":"open",
+"status":"closed",
+"exit":738.65,
+"exit_date":"2026-12-28",
+"exit_time":"16:00",
+"ret_pct":-0.222,
+"pnl":-164.0,
+"opt_exit":9.73,
+"opt_pnl":-85.15,
+"opt_ret_pct":-8.1,
 "level":"today's high"
 }
 ]
