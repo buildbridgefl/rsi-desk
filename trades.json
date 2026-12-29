@@ -6038,7 +6038,15 @@
 "so_ret_pct":0.048,
 "so_pnl":35.75,
 "ret_day_pct":0.142,
-"status":"open"
+"status":"closed",
+"exit":736.21,
+"exit_date":"2026-12-29",
+"exit_time":"16:00",
+"ret_pct":-0.189,
+"pnl":-138.99,
+"opt_exit":10.3,
+"opt_pnl":-146.07,
+"opt_ret_pct":-12.4
 },
 {
 "id":"o1-BASEX-SPY-2026-12-28",
@@ -6262,6 +6270,7 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.136,
 "so_pnl":-100.49,
+"ret_day_pct":-0.197,
 "status":"open"
 },
 {
@@ -6301,7 +6310,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.153,
 "so_pnl":-113.04,
-"status":"open"
+"ret_day_pct":-0.328,
+"status":"closed",
+"exit":736.21,
+"exit_date":"2026-12-29",
+"exit_time":"16:00",
+"ret_pct":-0.328,
+"pnl":-242.03,
+"opt_exit":9.06,
+"opt_pnl":-125.39,
+"opt_ret_pct":-12.2
 },
 {
 "id":"o1-LVLLN-SPY-2026-12-29",
@@ -6331,11 +6349,24 @@
 "so_t2":738.8,
 "so_t1_name":"today's open",
 "so_t2_name":"premarket high",
-"so_steps":[],
+"so_steps":[
+"all out 736.21 (time) Tue 15:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
-"status":"open",
+"so_status":"closed",
+"so_exit_reason":"time",
+"so_ret_pct":-0.062,
+"so_pnl":-45.45,
+"status":"closed",
+"exit":736.21,
+"exit_date":"2026-12-29",
+"exit_time":"16:00",
+"ret_pct":-0.062,
+"pnl":-45.45,
+"opt_exit":9.9,
+"opt_pnl":-36.65,
+"opt_ret_pct":-3.6,
 "level":"yesterday's low"
 },
 {
@@ -6376,7 +6407,15 @@
 "so_exit_reason":"trail",
 "so_ret_pct":0.328,
 "so_pnl":241.97,
-"status":"open",
+"status":"closed",
+"exit":736.21,
+"exit_date":"2026-12-29",
+"exit_time":"16:00",
+"ret_pct":0.248,
+"pnl":182.97,
+"opt_exit":10.28,
+"opt_pnl":63.1,
+"opt_ret_pct":6.5,
 "level":"premarket high"
 }
 ]
