@@ -6193,7 +6193,7 @@
 "version":"o1",
 "date":"2026-12-29",
 "side":"long",
-"why":"Seller absorption 10:30 bar: close near low (imbalance -0.47), volume z 2.01 vs same hour on prior 20 days, above 200-day avg",
+"why":"Seller absorption 10:30 bar: close near low (imbalance -0.47), volume z 2.03 vs same hour on prior 20 days, above 200-day avg",
 "signal_time":"11:30",
 "shares":100,
 "replay":false,
@@ -6208,15 +6208,21 @@
 "opt_entry":10.34,
 "contracts":1,
 "estimated":true,
+"ret_1h_pct":-0.157,
 "so_stop":734.74,
 "so_t1":737.95,
 "so_t2":739.12,
 "so_t1_name":"50-day average",
 "so_t2_name":"yesterday's high",
-"so_steps":[],
+"so_steps":[
+"all out 734.74 (stop) Tue 13:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.29,
+"so_pnl":-213.61,
 "status":"open"
 },
 {
@@ -6360,10 +6366,16 @@
 "so_t2":730.0,
 "so_t1_name":"round number",
 "so_t2_name":"round number",
-"so_steps":[],
-"so_hit1":false,
+"so_steps":[
+"half out 735.00 (target 1) Tue 13:30",
+"rest out 736.24 (trail) Tue 15:00"
+],
+"so_hit1":true,
 "so_amb":false,
-"so_status":"open",
+"so_status":"closed",
+"so_exit_reason":"trail",
+"so_ret_pct":0.328,
+"so_pnl":241.97,
 "status":"open",
 "level":"premarket high"
 }
