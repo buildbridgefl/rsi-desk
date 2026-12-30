@@ -6231,7 +6231,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.29,
 "so_pnl":-213.61,
-"status":"open"
+"status":"closed",
+"exit":729.58,
+"exit_date":"2026-12-30",
+"exit_time":"16:00",
+"ret_pct":-0.99,
+"pnl":-729.46,
+"settled":true,
+"opt_exit":6.61,
+"opt_pnl":-374.08,
+"opt_ret_pct":-36.2
 },
 {
 "id":"o1-BASE-SPY-2026-12-29",
@@ -6270,8 +6279,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.136,
 "so_pnl":-100.49,
-"ret_day_pct":-0.197,
-"status":"open"
+"ret_day_pct":-0.191,
+"status":"closed",
+"exit":729.58,
+"exit_date":"2026-12-30",
+"exit_time":"16:00",
+"ret_pct":-1.096,
+"pnl":-807.99,
+"opt_exit":6.28,
+"opt_pnl":-402.28,
+"opt_ret_pct":-39.1
 },
 {
 "id":"o1-BASEX-SPY-2026-12-29",
@@ -6440,7 +6457,7 @@
 "opt_entry":9.97,
 "contracts":1,
 "estimated":true,
-"ret_1h_pct":-0.168,
+"ret_1h_pct":-0.17,
 "so_stop":735.76,
 "so_t1":737.41,
 "so_t2":738.67,
@@ -6455,7 +6472,16 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.098,
 "so_pnl":-72.45,
-"status":"open"
+"ret_day_pct":-0.938,
+"status":"closed",
+"exit":729.58,
+"exit_date":"2026-12-30",
+"exit_time":"16:00",
+"ret_pct":-0.938,
+"pnl":-690.45,
+"opt_exit":6.92,
+"opt_pnl":-306.19,
+"opt_ret_pct":-30.7
 },
 {
 "id":"o1-LVLLN-SPY-2026-12-30",
@@ -6479,7 +6505,7 @@
 "opt_entry":9.97,
 "contracts":1,
 "estimated":true,
-"ret_1h_pct":-0.168,
+"ret_1h_pct":-0.17,
 "so_stop":735.76,
 "so_t1":737.41,
 "so_t2":738.67,
@@ -6494,7 +6520,15 @@
 "so_exit_reason":"stop",
 "so_ret_pct":-0.098,
 "so_pnl":-72.45,
-"status":"open",
+"status":"closed",
+"exit":729.58,
+"exit_date":"2026-12-30",
+"exit_time":"16:00",
+"ret_pct":-0.938,
+"pnl":-690.45,
+"opt_exit":6.92,
+"opt_pnl":-306.19,
+"opt_ret_pct":-30.7,
 "level":"premarket low"
 },
 {
@@ -6525,11 +6559,24 @@
 "so_t2":725.0,
 "so_t1_name":"today's low",
 "so_t2_name":"round number",
-"so_steps":[],
+"so_steps":[
+"all out 730.16 (stop) Wed 15:30"
+],
 "so_hit1":false,
 "so_amb":false,
-"so_status":"open",
-"status":"open",
+"so_status":"closed",
+"so_exit_reason":"stop",
+"so_ret_pct":-0.29,
+"so_pnl":-211.22,
+"status":"closed",
+"exit":729.58,
+"exit_date":"2026-12-30",
+"exit_time":"16:00",
+"ret_pct":-0.21,
+"pnl":-153.13,
+"opt_exit":8.11,
+"opt_pnl":-67.33,
+"opt_ret_pct":-7.7,
 "level":"round number"
 }
 ]
